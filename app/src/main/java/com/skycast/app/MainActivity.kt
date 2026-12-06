@@ -1,4 +1,3 @@
-
 package com.skycast.app
 
 import android.os.Bundle
@@ -16,10 +15,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
+import java.util.Calendar
+import java.util.TimeZone
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -46,6 +49,17 @@ fun SkyCastScreen() {
 
     var error by remember {
         mutableStateOf<String?>(null)
+    }
+
+    var nowMillis by remember {
+        mutableStateOf(System.currentTimeMillis())
+    }
+
+    LaunchedEffect(Unit) {
+        while (true) {
+            nowMillis = System.currentTimeMillis()
+            delay(1000)
+        }
     }
 
     LaunchedEffect(Unit) {
@@ -97,14 +111,37 @@ fun SkyCastScreen() {
         else -> "🌤️"
     }
 
+    val bakuTime = TimeZone.getTimeZone("Asia/Baku")
+    val now = Calendar.getInstance(bakuTime).apply { timeInMillis = nowMillis }
+    val nextYear = now.get(Calendar.YEAR) + 1
+    val newYear = Calendar.getInstance(bakuTime).apply {
+        clear()
+        set(Calendar.YEAR, nextYear)
+        set(Calendar.MONTH, Calendar.JANUARY)
+        set(Calendar.DAY_OF_MONTH, 1)
+        set(Calendar.HOUR_OF_DAY, 0)
+        set(Calendar.MINUTE, 0)
+        set(Calendar.SECOND, 0)
+        set(Calendar.MILLISECOND, 0)
+    }
+
+    var remainingMillis = (newYear.timeInMillis - nowMillis).coerceAtLeast(0L)
+    val countdownDays = (remainingMillis / 86_400_000L).toInt()
+    remainingMillis %= 86_400_000L
+    val countdownHours = (remainingMillis / 3_600_000L).toInt()
+    remainingMillis %= 3_600_000L
+    val countdownMinutes = (remainingMillis / 60_000L).toInt()
+    remainingMillis %= 60_000L
+    val countdownSeconds = (remainingMillis / 1000L).toInt()
+
     Box(
         modifier = Modifier
             .fillMaxSize()
             .background(
                 Brush.verticalGradient(
                     listOf(
-                        Color(0xFF1565C0),
-                        Color(0xFF42A5F5),
+                        Color(0xFF0D1B4C),
+                        Color(0xFF244B82),
                         Color(0xFFE3F2FD)
                     )
                 )
@@ -133,7 +170,44 @@ fun SkyCastScreen() {
                 fontSize = 14.sp
             )
 
-            Spacer(Modifier.height(35.dp))
+            Spacer(Modifier.height(20.dp))
+
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(24.dp),
+                colors = CardDefaults.cardColors(
+                    containerColor = Color(0xFF101D38).copy(alpha = 0.92f)
+                )
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp, vertical = 18.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Text(
+                        "🎉 Happy New Year $nextYear! 🎉",
+                        fontSize = 20.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = Color(0xFFFFD700),
+                        textAlign = TextAlign.Center
+                    )
+
+                    Spacer(Modifier.height(12.dp))
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceEvenly
+                    ) {
+                        CountdownValue(countdownDays, "Days")
+                        CountdownValue(countdownHours, "Hours")
+                        CountdownValue(countdownMinutes, "Mins")
+                        CountdownValue(countdownSeconds, "Secs")
+                    }
+                }
+            }
+
+            Spacer(Modifier.height(24.dp))
 
             Text(
                 "Baku, Azerbaijan",
@@ -147,9 +221,7 @@ fun SkyCastScreen() {
             Text(icon, fontSize = 85.sp)
 
             if (loading) {
-                CircularProgressIndicator(
-                    color = Color.White
-                )
+                CircularProgressIndicator(color = Color.White)
             } else if (data != null) {
 
                 Text(
@@ -194,23 +266,9 @@ fun SkyCastScreen() {
                         .padding(20.dp),
                     horizontalArrangement = Arrangement.SpaceEvenly
                 ) {
-                    WeatherInfo(
-                        "💧",
-                        "Humidity",
-                        data?.let { "${it.humidity}%" } ?: "--"
-                    )
-
-                    WeatherInfo(
-                        "💨",
-                        "Wind",
-                        data?.let { "${it.windSpeed} km/h" } ?: "--"
-                    )
-
-                    WeatherInfo(
-                        "🌡️",
-                        "Temperature",
-                        data?.let { "${it.temperature.toInt()}°" } ?: "--"
-                    )
+                    WeatherInfo("💧", "Humidity", data?.let { "${it.humidity}%" } ?: "--")
+                    WeatherInfo("💨", "Wind", data?.let { "${it.windSpeed} km/h" } ?: "--")
+                    WeatherInfo("🌡️", "Temperature", data?.let { "${it.temperature.toInt()}°" } ?: "--")
                 }
             }
 
@@ -232,9 +290,7 @@ fun SkyCastScreen() {
                     containerColor = Color.White.copy(alpha = 0.92f)
                 )
             ) {
-                Column(
-                    modifier = Modifier.padding(20.dp)
-                ) {
+                Column(modifier = Modifier.padding(20.dp)) {
                     Text(
                         "Current conditions",
                         fontSize = 18.sp,
@@ -244,20 +300,9 @@ fun SkyCastScreen() {
 
                     Spacer(Modifier.height(10.dp))
 
-                    Text(
-                        "Temperature: ${data?.temperature ?: "--"} °C",
-                        color = Color.DarkGray
-                    )
-
-                    Text(
-                        "Humidity: ${data?.humidity ?: "--"}%",
-                        color = Color.DarkGray
-                    )
-
-                    Text(
-                        "Wind speed: ${data?.windSpeed ?: "--"} km/h",
-                        color = Color.DarkGray
-                    )
+                    Text("Temperature: ${data?.temperature ?: "--"} °C", color = Color.DarkGray)
+                    Text("Humidity: ${data?.humidity ?: "--"}%", color = Color.DarkGray)
+                    Text("Wind speed: ${data?.windSpeed ?: "--"} km/h", color = Color.DarkGray)
                 }
             }
 
@@ -273,14 +318,25 @@ fun SkyCastScreen() {
 }
 
 @Composable
+fun CountdownValue(value: Int, label: String) {
+    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        Text(
+            "%02d".format(value),
+            fontSize = 25.sp,
+            fontWeight = FontWeight.Bold,
+            color = Color(0xFFFFD700)
+        )
+        Text(label, fontSize = 11.sp, color = Color.White)
+    }
+}
+
+@Composable
 fun WeatherInfo(
     icon: String,
     title: String,
     value: String
 ) {
-    Column(
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
+    Column(horizontalAlignment = Alignment.CenterHorizontally) {
         Text(icon, fontSize = 25.sp)
 
         Text(
@@ -297,3 +353,4 @@ fun WeatherInfo(
         )
     }
 }
+
