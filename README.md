@@ -1,21 +1,21 @@
-🌦️ SkyCast Android
+# SkyCast Android
 
-A modern, open-source Android weather application powered by Open-Meteo.
+A modern Android weather app powered by the free Open-Meteo API, built with Kotlin and Jetpack Compose.
 
-SkyCast is a weather application designed to provide useful weather information through a clean, modern Android interface.
+## Features
 
-✨ Features
+- Search for a city and keep the selected location between launches
+- Current weather conditions and a seven-day forecast
+- New Year clothing and travel tips based on current conditions
+- Personalized New Year greeting with an editable name
+- Shareable New Year greeting card
+- English, Azerbaijani, and Russian New Year greetings and interface labels
+- Automatic day/night color theme
+- Animated snowfall
+- On-demand New Year countdown notification
+- Manual weather refresh and graceful network error handling
 
-- 🌍 Search weather by city
-- 🌡️ Current weather conditions
-- 📅 7-day weather forecast
-- 💨 Wind speed information
-- 💧 Humidity details
-- 🌧️ Precipitation information
-- 🎨 Modern Material 3 interface
-- ⚡ Free weather API integration
-
-🛠️ Built With
+## Built With
 
 - Kotlin
 - Jetpack Compose
@@ -23,41 +23,20 @@ SkyCast is a weather application designed to provide useful weather information 
 - Open-Meteo API
 - Android SDK
 
-🌐 Weather API
+## Weather API
 
-SkyCast uses the free "Open-Meteo API" (https://open-meteo.com/).
+SkyCast uses the free [Open-Meteo API](https://open-meteo.com/). No API key is required.
 
-No API key required.
-
-📱 Screenshots
-
-Coming soon.
-
-🚀 Installation
+## Installation
 
 APK builds and installation instructions will be available soon.
 
-🗺️ Roadmap
+## Contributing
 
-- [x] Android project setup
-- [x] Open-Meteo API integration
-- [x] City search and geocoding
-- [x] Current weather screen
-- [x] 7-day forecast
-- [x] Material 3 UI
-- [x] Weather icons
-- [x] Dark mode
-- [x] GitHub Actions APK builds
-- [x] App testing and optimization
+Contributions, suggestions, and bug reports are welcome.
 
-🤝 Contributing
-
-Contributions, suggestions and bug reports are welcome!
-
-📄 License
+## License
 
 This project is licensed under the MIT License.
 
----
-
-Made with Kotlin ❤️
+Made with Kotlin and a festive New Year spirit.
