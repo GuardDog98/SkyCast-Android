@@ -1,21 +1,20 @@
-🌦️ SkyCast Android
+# SkyCast Android
 
-A modern, open-source Android weather application powered by Open-Meteo.
+A modern Android weather app powered by the free Open-Meteo API, built with Kotlin and Jetpack Compose.
 
-SkyCast is a weather application designed to provide useful weather information through a clean, modern Android interface.
+## Features
 
-✨ Features
+- Search weather by city
+- Current weather conditions
+- 7-day weather forecast
+- Wind speed information
+- Humidity details
+- Precipitation information
+- Modern Material 3 interface
+- English New Year countdown and seasonal greeting
+- Free Open-Meteo API integration
 
-- 🌍 Search weather by city
-- 🌡️ Current weather conditions
-- 📅 7-day weather forecast
-- 💨 Wind speed information
-- 💧 Humidity details
-- 🌧️ Precipitation information
-- 🎨 Modern Material 3 interface
-- ⚡ Free weather API integration
-
-🛠️ Built With
+## Built With
 
 - Kotlin
 - Jetpack Compose
@@ -23,21 +22,24 @@ SkyCast is a weather application designed to provide useful weather information 
 - Open-Meteo API
 - Android SDK
 
-🌐 Weather API
+## New Year Update
 
-SkyCast uses the free "Open-Meteo API" (https://open-meteo.com/).
+SkyCast includes a festive New Year section with:
 
-No API key required.
+- Happy New Year greeting
+- Live countdown for the next New Year
+- New Year-themed colors and celebration styling
+- Baku local time countdown
 
-📱 Screenshots
+## Weather API
 
-Coming soon.
+SkyCast uses the free [Open-Meteo API](https://open-meteo.com/). No API key is required.
 
-🚀 Installation
+## Installation
 
 APK builds and installation instructions will be available soon.
 
-🗺️ Roadmap
+## Roadmap
 
 - [x] Android project setup
 - [x] Open-Meteo API integration
@@ -47,17 +49,16 @@ APK builds and installation instructions will be available soon.
 - [x] Material 3 UI
 - [x] Weather icons
 - [x] Dark mode
-- [x] GitHub Actions APK builds
-- [x] App testing and optimization
+- [x] English New Year theme
+- [ ] GitHub Actions APK builds
+- [ ] App testing and optimization
 
-🤝 Contributing
+## Contributing
 
-Contributions, suggestions and bug reports are welcome!
+Contributions, suggestions and bug reports are welcome.
 
-📄 License
+## License
 
 This project is licensed under the MIT License.
 
----
-
-Made with Kotlin ❤️
+Made with Kotlin and a festive New Year spirit.
