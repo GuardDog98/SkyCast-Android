@@ -3,6 +3,10 @@ name: SkyCast Android Build
 
 on:
   workflow_dispatch:
+  pull_request:
+    branches:
+      - main
+      - master
   push:
     branches:
       - main
