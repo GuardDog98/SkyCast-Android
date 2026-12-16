@@ -41,6 +41,9 @@ object ForecastApi {
             connection.requestMethod = "GET"
             connection.connectTimeout = 10000
             connection.readTimeout = 10000
+            if (connection.responseCode !in 200..299) {
+                throw IllegalStateException("Forecast service returned HTTP ${connection.responseCode}")
+            }
 
             val response = connection.inputStream
                 .bufferedReader()
